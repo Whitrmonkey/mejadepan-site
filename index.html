@@ -3,410 +3,497 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meja Depan · Admin chat &amp; booking untuk klinik estetika</title>
-<meta name="description" content="Layanan terkelola untuk klinik kecantikan: chat WhatsApp & Instagram dibalas, di-follow-up, dan dicatat sampai booking. Mulai dari audit respons gratis.">
-<!-- Saat tayang: pasang Meta Pixel di sini dan kirim event "Lead" saat formulir terkirim (lihat fungsi sent() di bawah). -->
+<title>Meja Depan · Admin chat AI untuk WhatsApp klinik estetika</title>
+<meta name="description" content="Chat calon pasien dibalas dalam hitungan detik, jam berapa pun. Meja Depan menjawab harga dan jadwal, mencatat booking, dan meneruskan pertanyaan medis ke admin dan doktermu.">
+<!-- DRAFT v2, belum tayang. Saat tayang: pasang Meta Pixel dan kirim event "Lead" di fungsi sent(). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* apply saved theme before paint */try{const t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-/* VOICE calm, plain-spoken page for busy clinic owners arriving from an ad on a phone
-   IDEA the clinic's own front-desk inbox: the same evening of chats, handled two ways
-   PICTURE two lanes of chat rows at identical timestamps, ending in a booked slot; a sample 1-page audit report
-   COLOUR deep aubergine bands, blush support, coral for leaked chats + CTA, mint for booked
-   TYPE Plus Jakarta Sans throughout, weights for contrast
-   LAYOUT phone first: one-row nav, title, CTA, board; options as stacked cards, short form */
+/* PALETTE "Porselen & Arang", v2: neutral base kept, coral made bolder ("Coral Menyala"),
+   warm + sage tinted bands for life. --cta passes WCAG AA with its text in both modes
+   (#D63A21 + white ≈ 4.7:1; #FF6B4D + #111214 ≈ 6.7:1). --acc is decorative only. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#141016);
---ink:light-dark(#1c1420,#f3ecf2);
---mute:light-dark(#5d5262,#b9aebd);
---deep:light-dark(#2b1631,#22122a);
---blush:light-dark(#f8e6ea,#2a1c2c);
---panel:light-dark(#ffffff,#1d1620);
---line:light-dark(#eadde3,#3a2c3e);
---coral:#ff5a4e;
---mint:light-dark(#0f9d6b,#3fd39a);
---cta:light-dark(#e0483d,#ff6b5f)}
+--bg:light-dark(#F7F6F3,#111214);
+--surf:light-dark(#FFFFFF,#18191C);
+--surf2:light-dark(#F1EFEB,#202125);
+--ink:light-dark(#1D1D20,#EDEDEF);
+--sub:light-dark(#5F5D64,#A3A1A9);
+--line:light-dark(#E6E3DE,#2A2B30);
+--grid:light-dark(rgba(29,29,32,.05),rgba(255,255,255,.04));
+--acc:light-dark(#FF5A3C,#FF7357);
+--acc-ink:light-dark(#C9381F,#FF8C73);
+--acct:light-dark(#FFE7E1,rgba(255,115,87,.15));
+--cta:light-dark(#D63A21,#FF6B4D);
+--cta-ink:light-dark(#FFFFFF,#111214);
+--cta-hover:light-dark(#BF2F18,#FF8466);
+--warm:light-dark(#FFF3EE,#1B1514);
+--sage:light-dark(#2F8566,#5CC59C);
+--saget:light-dark(#E4F2EC,rgba(92,197,156,.14));
+--sageband:light-dark(#EEF6F2,#121A17);
+--chat:light-dark(#EFEBE4,#0F1113);
+--out:light-dark(#DDF3D6,#1D3A2F);
+--shadow:light-dark(0 24px 60px rgba(60,50,40,.12),0 24px 70px rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:68px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,52px);font-weight:800}
-h2{font-size:clamp(25px,3.4vw,38px);font-weight:800}
-h3{font-size:18px;font-weight:700}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(27px,3.6vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
-.lede{font-size:17px;max-width:62ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;text-align:center}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.btn.pri{background:var(--cta);color:#fff}
-.btn.pri:hover{filter:brightness(1.07)}
-.btn.sec{border-color:currentColor}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:8px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:16px}
-.logo{font-weight:800;font-size:18px;text-decoration:none;display:flex;gap:8px;align-items:center;margin-right:auto;white-space:nowrap}
-.logo i{width:26px;height:26px;border-radius:8px 8px 8px 2px;background:var(--coral);display:inline-block;position:relative;flex:none}
-.logo i::after{content:"";position:absolute;inset:8px 6px;border-bottom:3px solid #fff;border-left:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px);height:6px}
-nav .links{display:flex;gap:18px}
-nav .links a{text-decoration:none;opacity:.85;font-size:15px}
-nav .btn{min-height:40px;padding:0 14px;white-space:nowrap}
-.hero{background:var(--deep);color:#fff;padding-top:clamp(24px,4vw,48px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
-.hero .lede{color:#e8d9e6;margin-top:14px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .btn.sec{color:#fff}
-.hero small{display:block;color:#cdbacb;margin-top:10px;font-size:14px}
-.board{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.lane{background:var(--panel);color:var(--ink);border-radius:18px;padding:16px}
-.lane header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.tag.bad{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#b8251b,#ff8a80)}
-.tag.ok{background:color-mix(in srgb,var(--mint) 16%,transparent);color:var(--mint)}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.row time{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
-.row p{font-size:15px;line-height:1.4}
-.row p span{display:block;font-size:13px;color:var(--mute)}
-.dot{width:12px;height:12px;border-radius:50%}
-.dot.bad{background:var(--coral)}.dot.mid{background:#f2b33d}.dot.ok{background:var(--mint)}
-.lane footer{margin-top:8px;padding:12px;border-radius:12px;background:var(--blush);font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.lane footer em{font-style:normal}
-.sample{font-size:13px;color:#cdbacb;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:24px}
-.stat strong{display:block;font-size:clamp(36px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--coral)}
-.stat p{margin-top:8px}
-.stat cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
-.note{margin-top:24px;padding:14px 18px;border-left:4px solid var(--mint);background:color-mix(in srgb,var(--mint) 8%,transparent);border-radius:0 12px 12px 0;max-width:75ch}
-.blush{background:var(--blush)}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
-.opt{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.opt.us{border:2px solid var(--mint)}
-.opt h3{font-size:17px}
-.opt .cost{font-weight:800;font-size:20px;letter-spacing:-.01em}
-.opt .cost small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
-.opt dl{margin:0;display:grid;gap:8px;font-size:14px}
-.opt dt{color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.opt dd{margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-.step{border-top:4px solid light-dark(var(--deep),var(--coral));padding-top:16px}
-.step .n{font-weight:800;color:light-dark(#b8251b,var(--coral));font-size:15px}
-.step h3{margin:6px 0 8px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:24px}
-ul.check{list-style:none;padding:0;margin:12px 0 0}
-ul.check li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
-ul.check li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--mint);border-bottom:3px solid var(--mint);transform:rotate(-45deg)}
-ul.no li::before{border:0;width:14px;height:3px;background:var(--coral);transform:none;top:20px}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:20px;margin-top:24px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.card.hot{border:2px solid var(--coral)}
-.card .amt{font-size:clamp(28px,3.6vw,36px);font-weight:800;letter-spacing:-.02em}
-.card .amt span{font-size:15px;font-weight:600;color:var(--mute)}
-.card .btn{margin-top:auto}
-.slots{display:inline-block;font-size:13px;font-weight:700;color:light-dark(#b8251b,#ff8a80)}
-.guar{margin-top:20px;padding:16px 20px;border-radius:14px;background:var(--panel);border:1px dashed var(--mint)}
-.ph{background:color-mix(in srgb,#f2b33d 30%,transparent);padding:0 4px;border-radius:4px}
-.formband{background:var(--deep);color:#fff}
-.formgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.formband .lede{color:#e8d9e6;margin-top:12px}
-.report{margin-top:20px;background:var(--panel);color:var(--ink);border-radius:16px;padding:16px 18px;max-width:420px;transform:rotate(-1deg)}
-.report b{display:block;font-size:14px;margin-bottom:8px}
-.report div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
-.report div span:last-child{font-weight:700;text-align:right}
-.report .bad{color:light-dark(#b8251b,#ff8a80)}
-.report p{font-size:12px;color:var(--mute);margin-top:8px}
-form{background:var(--panel);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
-label{font-weight:700;font-size:15px;display:grid;gap:6px}
-input,select{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid light-dark(#cbbcc4,#4a3a4e);background:var(--bg);color:var(--ink);width:100%}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.cb{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.45}
-.cb input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--coral)}
-.err{color:light-dark(#b8251b,#ff8a80);font-size:14px;font-weight:600;min-height:1em}
-.done{display:none}
-.done.on{display:grid;gap:10px}
-form.sent .fld{display:none}
-.faq details{border-bottom:1px solid var(--line);padding:4px 0}
-.faq summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
-.faq details p{padding:0 0 16px;color:var(--mute);max-width:70ch}
-.priv{font-size:15px;color:var(--mute)}
-.priv h3{color:var(--ink);margin-bottom:10px}
-.priv ol{padding-left:20px;margin:10px 0 0;max-width:80ch}
-.priv li{margin-bottom:6px}
-footer.site{background:var(--deep);color:#e8d9e6;font-size:15px}
-footer.site .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
-.wa{position:fixed;right:16px;bottom:16px;z-index:6;background:#1a8f4b;color:#fff;border-radius:99px;min-height:52px;padding:0 20px;display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
-.wa.hide{opacity:0;transform:translateY(12px);pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.lane.after .row{animation:in .5s both}.lane.after .row:nth-child(3){animation-delay:.15s}.lane.after .row:nth-child(4){animation-delay:.3s}.lane.after .row:nth-child(5){animation-delay:.45s}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
-@media(max-width:1000px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.hero .top,.formgrid,.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.board,.two{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.logo{font-size:16px}.wa span{display:none}.wa{padding:0 16px}.ctas .btn{flex:1 1 100%}}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){.logo{font-size:15px}nav .btn{padding:0 10px}}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.warm{background:var(--warm)}.sageband{background:var(--sageband)}.neutral{background:var(--surf2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--saget)}
+.eyebrow b{color:var(--acc-ink);font-weight:700}
+.lede{font-size:18px;color:var(--sub);max-width:58ch}
+.mark{color:var(--ink);position:relative;white-space:nowrap;isolation:isolate}
+.mark::before{content:"";position:absolute;inset:.08em -.12em 0;background:var(--acct);border:2.5px solid var(--acc);border-radius:4px;z-index:-1}
+.mark::after{content:"";position:absolute;right:-.2em;bottom:-.12em;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700;font-size:16px;white-space:nowrap}
+.btn.pri{background:var(--cta);color:var(--cta-ink);box-shadow:0 8px 22px color-mix(in srgb,var(--cta) 30%,transparent)}
+.btn.pri:hover{background:var(--cta-hover)}
+.btn.sec{background:var(--surf);border-color:var(--line);font-weight:600}
+.btn.sec:hover{border-color:var(--sub)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.muted{color:var(--sub)}
+small.note{display:block;font-size:13px;color:var(--sub)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans";text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo i{--s:28px;width:var(--s);height:var(--s);border-radius:28% 28% 28% 8%;background:var(--acc);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;left:30%;top:30%;width:40%;height:22%;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
+nav .links{display:flex;gap:22px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--sub)}
+nav .links a:hover{color:var(--ink)}
+nav .login{text-decoration:none;color:var(--sub);font-size:15px;font-weight:600;white-space:nowrap}
+nav .login:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
+.theme{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme .sun{display:none}
+@media (prefers-color-scheme:dark){.theme .sun{display:block}.theme .moon{display:none}}
+:root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
+:root[data-theme=light] .theme .sun{display:none}:root[data-theme=light] .theme .moon{display:block}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 85% 20%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%),radial-gradient(35% 45% at 10% 95%,color-mix(in srgb,var(--sage) 14%,transparent),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{margin-top:18px}
+.hero .lede{margin-top:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px;color:var(--sub)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust span::before{content:"✓";color:var(--sage);font-weight:700}
+
+/* chat mock */
+.mock{position:relative;justify-self:center;width:min(100%,420px)}
+.chatcard{background:var(--chat);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surf);border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff;background:#8E8A95;flex:none}
+.ch b{display:block;font-size:15px}.ch span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:18px 16px 22px;min-height:360px}
+.m{max-width:86%;padding:10px 14px 7px;border-radius:16px;font-size:14.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m time{display:block;text-align:right;font-size:11px;color:var(--sub);margin-top:2px}
+.in{align-self:flex-start;background:var(--surf);border-top-left-radius:5px}
+.out{align-self:flex-end;background:var(--out);border-top-right-radius:5px}
+.ai{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.float{position:absolute;display:flex;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);font-size:13.5px;line-height:1.35}
+.float b{display:block;font-size:14px}
+.float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.f1{right:-22px;top:-24px}.f1 .ic{background:var(--acc);color:#fff}
+.f2{left:-34px;bottom:-22px}.f2 .ic{background:var(--sage);color:#fff}
+
+/* lanes */
+.sec-head{max-width:760px}
+.sec-head .lede{margin-top:14px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink);margin-bottom:12px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.lane{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:20px}
+.lane.good{border:2px solid var(--sage)}
+.lane header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.tag{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.tag.bad{background:var(--acct);color:var(--acc-ink)}.tag.ok{background:var(--saget);color:var(--sage)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row time{font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;color:var(--sub);padding-top:1px}
+.row p{font-size:15px;line-height:1.45}.row p span{display:block;font-size:13.5px;color:var(--sub)}
+.row p span.ok{color:var(--sage)}.row p span.bad{color:var(--acc-ink)}
+.lane footer{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--surf2);font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lane.bad-l footer{background:var(--acct);color:var(--acc-ink)}
+.lane.good footer{background:var(--saget);color:var(--sage)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:24px}
+.stat strong{display:block;font:800 clamp(38px,5vw,54px)/1 "Plus Jakarta Sans";letter-spacing:-.04em;color:var(--acc-ink)}
+.stat p{margin-top:12px;font-size:15px}
+.stat small{display:block;margin-top:10px;font-size:12.5px;color:var(--sub)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:24px}
+.step .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--acc);color:#fff;font-weight:800;font-size:16px;margin-bottom:16px}
+.step p{margin-top:8px;color:var(--sub);font-size:15px}
+
+/* do / dont */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.dd .card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:24px}
+.dd .card.yes{border-top:4px solid var(--sage)}.dd .card.no{border-top:4px solid var(--acc)}
+.dd ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.dd li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;line-height:1.5}
+.dd li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--saget) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%233E9C7A' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat}
+.dd .no li::before{background:var(--acct) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF5A3C' d='M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:36px}
+.calc .in-card{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);display:grid;gap:22px}
+.field{display:grid;gap:8px}
+.field .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
+.field .top output{font:800 20px "Plus Jakarta Sans";color:var(--acc-ink);white-space:nowrap}
+.field small{font-size:13px;color:var(--sub)}
+input[type=range]{width:100%;accent-color:var(--cta);min-height:auto;padding:0;border:0;background:none}
+.res{border-radius:24px;padding:clamp(24px,3vw,36px);background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.res .lbl{font-size:15px;opacity:.75}
+.res .big{font:800 clamp(44px,6vw,68px)/1 "Plus Jakarta Sans";letter-spacing:-.04em;color:light-dark(#FF7357,#C9381F)}
+.res .mid{font:800 clamp(26px,3vw,34px)/1.1 "Plus Jakarta Sans";letter-spacing:-.02em;margin-top:4px}
+.res hr{border:0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);margin:18px 0 12px;width:100%}
+.res .pay{font-size:16px;line-height:1.5}
+.res .pay b{color:light-dark(#7FDCB4,#1F7A59)}
+.res small{font-size:12.5px;opacity:.65;margin-top:10px}
+.res .btn{align-self:flex-start;margin-top:18px}
+
+/* pricing */
+.price-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);background:var(--surf);border:2px solid var(--acc);border-radius:28px;overflow:hidden;margin-top:36px;box-shadow:0 20px 50px color-mix(in srgb,var(--acc) 14%,transparent)}
+.price-card .l{padding:clamp(24px,4vw,40px)}
+.price-card .r{padding:clamp(24px,4vw,40px);background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.badge{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--acc);color:#fff}
+.amount{font:800 clamp(40px,5vw,56px)/1 "Plus Jakarta Sans";letter-spacing:-.04em;margin-top:12px}
+.amount span{font:500 16px Inter;color:var(--sub);letter-spacing:0}
+.strike{color:var(--sub);text-decoration:line-through;font-size:15px;margin-top:6px}
+.incl{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.incl li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px}
+.incl li::before{content:"✓";color:var(--sage);font-weight:800}
+
+/* demo + form */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:36px}
+.demo .panel.hot{align-self:start}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px)}
+.panel.hot{border:2px solid var(--sage)}
+.panel h3{font-size:22px}
+.panel .muted{margin-top:8px;font-size:15px}
+.qr{margin-top:20px;display:grid;gap:10px}
+.qr .try{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--saget);font-size:14.5px}
+.qr .try b{font-weight:700}
+form{display:grid;gap:14px;margin-top:18px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select{font:inherit;font-weight:400;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.check{display:grid;grid-template-columns:20px 1fr;gap:10px;font-weight:400;font-size:13.5px;color:var(--sub);align-items:start}
+.check input{min-height:0;width:18px;height:18px;margin-top:2px;accent-color:var(--cta)}
+.err{color:var(--acc-ink);font-size:14px;min-height:1em}
+.done{display:none}.done.on{display:block}
+form.sent{display:none}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc-ink)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 18px;color:var(--sub);max-width:72ch;font-size:15.5px}
+
+footer.site{border-top:1px solid var(--line);padding:40px max(5vw,18px);font-size:14px;color:var(--sub)}
+footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer.site b{color:var(--ink)}
+footer.site p{margin-top:6px}
+
+@media (max-width:900px){
+  .hero .wrap,.lanes,.dd,.price-card,.demo,.calc{grid-template-columns:1fr}
+  .stats,.steps{grid-template-columns:1fr}
+  nav .links{display:none}
+  .f1{right:-6px}.f2{left:-6px}
+}
+@media (max-width:560px){.float{font-size:12.5px}}
+@media (max-width:430px){nav .login{display:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
 
-<nav aria-label="Utama"><div class="wrap">
-  <a class="logo" href="#top"><i aria-hidden="true"></i><span>Meja Depan</span></a>
-  <div class="links"><a href="#cara-kerja">Cara kerja</a><a href="#pilot">Pilot</a><a href="#faq">FAQ</a></div>
-  <a class="btn pri" href="#audit">Audit gratis</a>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>Meja Depan</a>
+  <div class="links"><a href="#cara">Cara kerja</a><a href="#hitung">Hitung</a><a href="#harga">Harga</a><a href="#faq">FAQ</a></div>
+  <a class="login" href="https://app.mejadepan.my.id/login" title="Masuk ke dashboard (khusus klien)">Masuk</a>
+  <button class="theme" id="theme" aria-label="Ganti mode terang/gelap" title="Mode terang/gelap">
+    <svg class="moon" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M20 15.3A8.5 8.5 0 0 1 8.7 4a8.5 8.5 0 1 0 11.3 11.3z"/></svg>
+    <svg class="sun" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+  </button>
+  <a class="btn pri" href="#demo">Lihat demo</a>
 </div></nav>
 
-<header class="hero band" id="top"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Setiap chat calon pasien dibalas, <span style="white-space:nowrap">di-follow-up</span>, dan dicatat sampai booking.</h1>
-      <p class="lede">Layanan terkelola untuk klinik kecantikan & estetika independen di Jabodetabek. Bukan sekadar chatbot: kami pasang, jalankan, dan laporkan alur WhatsApp & Instagram klinik Anda, bersama admin Anda.</p>
-    </div>
-    <div>
-      <div class="ctas"><a class="btn pri" href="#audit">Minta audit respons gratis</a><a class="btn sec" href="#cara-kerja">Lihat cara kerja</a></div>
-      <small>Chat dibalas 08.00–22.00 setiap hari, termasuk akhir pekan. Audit gratis, tanpa kewajiban.</small>
-    </div>
+<header class="hero band"><div class="wrap">
+  <div>
+    <span class="eyebrow"><i></i>Admin klinikmu pulang jam 5. <b>Meja Depan tidak.</b></span>
+    <h1>Chat calon pasien dibalas <span class="mark">saat itu juga</span>, jam berapa pun.</h1>
+    <p class="lede">Meja Depan membalas WhatsApp klinikmu dalam hitungan detik: jawab harga, tawarkan jadwal, catat booking. Pertanyaan medis langsung diteruskan ke admin dan doktermu, dan admin bisa ambil alih kapan saja.</p>
+    <div class="ctas"><a class="btn pri" href="#demo">Lihat demonya</a><a class="btn sec" href="#hitung">Hitung chat yang bocor</a></div>
+    <div class="trust"><span>Pakai nama klinikmu</span><span>Kamu setujui semua jawaban</span><span>Admin ambil alih 1 klik</span></div>
   </div>
-
-  <div class="board" aria-label="Ilustrasi satu malam chat masuk, sebelum dan sesudah">
-    <section class="lane">
-      <header><b>Sekarang</b><span class="tag bad">3 dari 4 chat terlewat</span></header>
-      <div class="row"><time>19:42</time><p>"Kak, harga botox berapa?"<span>Dibalas besok 10:15, calon pasien sudah tidak aktif</span></p><i class="dot bad"></i></div>
-      <div class="row"><time>21:04</time><p>"Bisa konsul Sabtu pagi?"<span>Tertimbun chat lain, belum dibalas</span></p><i class="dot bad"></i></div>
-      <div class="row"><time>22:30</time><p>Tanya paket facial<span>Dibalas, lalu tidak ada follow-up</span></p><i class="dot mid"></i></div>
-      <div class="row"><time>23:11</time><p>DM Instagram: lokasi & parkir<span>Dibalas 2 hari kemudian</span></p><i class="dot bad"></i></div>
-      <footer><span>Booking dari malam ini</span><em>0 konsultasi</em></footer>
-    </section>
-    <section class="lane after">
-      <header><b>Dengan Meja Depan</b><span class="tag ok">Semua tercatat</span></header>
-      <div class="row"><time>19:42</time><p>Kisaran harga resmi klinik dikirim<span>Follow-up terjadwal besok 10:00</span></p><i class="dot ok"></i></div>
-      <div class="row"><time>21:04</time><p>Pilihan slot Sabtu dikirim<span>Admin konfirmasi pagi: Sabtu 10:00</span></p><i class="dot ok"></i></div>
-      <div class="row"><time>22:30</time><p>Info paket + 1 pertanyaan singkat<span>Masuk daftar follow-up H+1</span></p><i class="dot ok"></i></div>
-      <div class="row"><time>23:11</time><p>Balasan otomatis: pesan diterima, dibalas mulai 08.00<span>Dijawab lengkap 08:05, lalu masuk daftar follow-up</span></p><i class="dot ok"></i></div>
-      <footer><span>Status pagi ini</span><em>1 booking, 3 follow-up terjadwal</em></footer>
-    </section>
+  <div class="mock" aria-label="Contoh percakapan dengan klinik demo">
+    <div class="chatcard">
+      <div class="ch"><div class="av">R</div><div><b>Rina</b><span><i class="dot"></i>AI Kamu sedang membalas</span></div></div>
+      <div class="msgs">
+        <div class="m in">Kak, facial acne harganya berapa? Sabtu bisa?<time>23.11</time></div>
+        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Halo Kak Rina 👋 Facial acne di Klinik Demo Rp350 rb ya. Sabtu ada slot 10.00 &amp; 13.00, Kakak mau yang mana?<time>23.11 ✓✓</time></div>
+        <div class="m in">10.00 ya kak<time>23.12</time></div>
+        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Siap, sudah dicatat ✅ Admin kami konfirmasi slotnya besok pagi ya Kak.<time>23.12 ✓✓</time></div>
+      </div>
+    </div>
+    <div class="float f1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></span><span><b>Perlu admin</b>Pertanyaan medis dari Sari</span></div>
+    <div class="float f2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><span><b>Siap booking</b>Rina · Sabtu 10.00</span></div>
   </div>
-  <p class="sample">Ilustrasi alur, bukan data klien.</p>
 </div></header>
 
-<section class="band"><div class="wrap">
-  <h2>Calon pasien memilih lewat chat. Kecepatan dan follow-up ikut menentukan.</h2>
+<section class="band" id="masalah"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Yang terjadi tiap malam</span>
+    <h2>Admin pulang jam 17.00. Chat calon pasien tetap masuk.</h2>
+    <p class="lede">Malam yang sama, empat chat yang sama. Bedanya cuma satu: siapa yang membalas.</p>
+  </div>
+  <div class="lanes">
+    <div class="lane bad-l">
+      <header><h3>Tanpa Meja Depan</h3><span class="tag bad">3 dari 4 terlewat</span></header>
+      <div class="row"><time>19.42</time><p>“Kak, harga botox berapa?”<span class="bad">Dibalas besok 10.15, calon pasien sudah hilang</span></p></div>
+      <div class="row"><time>21.04</time><p>“Bisa konsul Sabtu pagi?”<span class="bad">Tertimbun chat lain, tidak dibalas</span></p></div>
+      <div class="row"><time>22.30</time><p>Tanya paket facial<span>Dibalas pagi, lalu tidak ada kabar lagi</span></p></div>
+      <div class="row"><time>23.11</time><p>Tanya lokasi &amp; parkir<span class="bad">Dibalas 2 hari kemudian</span></p></div>
+      <footer><span>Booking dari malam ini</span><span>0</span></footer>
+    </div>
+    <div class="lane good">
+      <header><h3>Dengan Meja Depan</h3><span class="tag ok">4 dari 4 dibalas</span></header>
+      <div class="row"><time>19.42</time><p>Kisaran harga resmi klinik dikirim<span class="ok">Dibalas 19.42, langsung ditawari konsultasi</span></p></div>
+      <div class="row"><time>21.04</time><p>Pilihan slot Sabtu dikirim<span class="ok">Siap booking, admin konfirmasi 08.05</span></p></div>
+      <div class="row"><time>22.30</time><p>Info paket + 1 pertanyaan singkat<span class="ok">Dibalas 22.30</span></p></div>
+      <div class="row"><time>23.11</time><p>Alamat, peta, dan info parkir<span class="ok">Dibalas 23.11</span></p></div>
+      <footer><span>Pagi ini di kotak masuk</span><span>1 siap booking · 3 dibalas</span></footer>
+    </div>
+  </div>
+
   <div class="stats">
-    <div class="stat"><strong>71%</strong><p>pengguna internet dewasa di Indonesia mengirim pesan ke bisnis lewat WhatsApp setiap hari.</p><cite>Studi Kantar untuk Meta, 2026 (dikutip media)</cite></div>
-    <div class="stat"><strong>14 jam</strong><p>rata-rata waktu balas akhir pekan saat 98 klinik (mayoritas estetika) dikirimi chat yang sama. 6% tidak membalas sama sekali.</p><cite>WhaleBiz, Israel, Sep 2026 (riset vendor)</cite></div>
-    <div class="stat"><strong>±7×</strong><p>lebih besar peluang lead terkualifikasi bila dihubungi dalam 1 jam, dibanding lebih lambat.</p><cite>Harvard Business Review, 2011 (data lead online perusahaan AS)</cite></div>
-  </div>
-  <p class="note">Belum ada data publik tentang kecepatan balas klinik di Jakarta. Karena itu kami mulai dari angka klinik Anda sendiri, lewat audit gratis.</p>
-</div></section>
-
-<section class="band blush" id="beda"><div class="wrap">
-  <h2>Software memberi Anda alat. Kami menjalankan prosesnya.</h2>
-  <p class="lede" style="margin-top:12px">Sudah punya chatbot atau CRM? Bagus. Kami bisa menjalankan alat yang sudah Anda pakai, atau memasang yang paling sederhana.</p>
-  <div class="opts">
-    <article class="opt"><h3>Software chatbot / CRM</h3><div class="cost">Rp400 rb – 2,25 jt<small>per bulan, harga publik aplikasi klinik & CRM WhatsApp, Des 2026</small></div>
-      <dl><dt>Siapa yang setting</dt><dd>Tim Anda</dd><dt>Follow-up chat yang diam</dt><dd>Jika ada yang mengaktifkan & mengecek</dd><dt>Laporan</dt><dd>Dashboard, jika dibuka</dd></dl></article>
-    <article class="opt"><h3>Jasa admin chat</h3><div class="cost">Rp1,5 – 3 jt<small>per bulan untuk ±5–8 jam/hari, harga publik jasa admin umum, Des 2026</small></div>
-      <dl><dt>Siapa yang setting</dt><dd>Admin dari jasa, mengikuti arahan Anda</dd><dt>Follow-up chat yang diam</dt><dd>Tergantung orangnya</dd><dt>Laporan</dt><dd>Jarang khusus klinik</dd></dl></article>
-    <article class="opt"><h3>Tambah admin sendiri</h3><div class="cost">≥ Rp5,73 jt<small>UMP DKI Jakarta 2026, belum termasuk BPJS & THR</small></div>
-      <dl><dt>Siapa yang setting</dt><dd>Anda</dd><dt>Follow-up chat yang diam</dt><dd>Tergantung orangnya</dd><dt>Chat malam & libur</dt><dd>Lembur atau tidak dibalas</dd></dl></article>
-    <article class="opt us"><h3>Meja Depan</h3><div class="cost">Rp1,75 jt<small>per bulan setelah pilot; biaya pesan WhatsApp resmi dibayar klinik sesuai tarif</small></div>
-      <dl><dt>Siapa yang setting</dt><dd>Kami, bersama admin Anda</dd><dt>Follow-up chat yang diam</dt><dd>Terjadwal untuk setiap chat, dicek tiap hari</dd><dt>Chat malam & libur</dt><dd>Dibalas sampai 22.00, setiap hari</dd><dt>Laporan</dt><dd>Skor mingguan + 15 menit review dengan owner</dd></dl></article>
+    <div class="stat"><strong>71%</strong><p>pengguna internet dewasa di Indonesia mengirim pesan ke bisnis lewat WhatsApp setiap hari.</p><small>Studi Kantar untuk Meta, 2026 (dikutip media)</small></div>
+    <div class="stat"><strong>14 jam</strong><p>rata-rata waktu balas akhir pekan saat 98 klinik (mayoritas estetika) dikirimi chat yang sama.</p><small>WhaleBiz, Israel, Sep 2026 (riset vendor)</small></div>
+    <div class="stat"><strong>±7×</strong><p>lebih besar peluang lead terkualifikasi bila dihubungi dalam 1 jam, dibanding lebih lambat.</p><small>Harvard Business Review, 2011 (data lead online perusahaan AS)</small></div>
   </div>
 </div></section>
 
-<section class="band" id="cara-kerja"><div class="wrap">
-  <h2>Tiga langkah, dimulai dari data klinik Anda sendiri.</h2>
+<section class="band warm" id="cara"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Cara kerja</span>
+    <h2>Kerjanya seperti admin terbaikmu. Bedanya, tidak pernah pulang.</h2>
+    <p class="lede">Kamu tetap pegang kendali. AI mengerjakan bagian yang bikin admin kewalahan: chat berulang, chat malam, chat hari libur.</p>
+  </div>
   <div class="steps">
-    <div class="step"><span class="n">Langkah 1 · Gratis</span><h3>Audit respons</h3><p>Kami kirim 1 chat uji ke WhatsApp/Instagram klinik, seperti calon pasien biasa: tanpa data pasien, tanpa keluhan medis karangan, tanpa booking palsu. Di laporan kami sebutkan jelas chat mana yang dari kami. Anda menerima laporan 1 halaman: waktu balas pertama, ada/tidaknya follow-up, jumlah langkah sampai booking, dan 3 perbaikan yang bisa langsung dilakukan.</p></div>
-    <div class="step"><span class="n">Langkah 2 · 30 hari</span><h3>Pilot terukur</h3><p>Minggu pertama kami catat baseline. Lalu kami pasang alur: FAQ yang disetujui klinik, label status chat, jadwal follow-up, konfirmasi & pengingat booking, dan SOP singkat untuk admin.</p></div>
-    <div class="step"><span class="n">Langkah 3 · Bulanan</span><h3>Desk berjalan</h3><p>Kami jaga alurnya tetap rapi: cek follow-up harian, update FAQ & jadwal, dan laporan mingguan ke owner. Anda lanjut hanya jika angkanya membaik.</p></div>
+    <div class="step"><span class="n">1</span><h3>Ceritakan klinikmu sekali</h3><p>Kirim daftar treatment, harga, jadwal, dan aturan klinik. Kami susun jadi jawaban, kamu cek dan setujui dulu sebelum AI mulai membalas.</p></div>
+    <div class="step"><span class="n">2</span><h3>Pasien chat, langsung dibalas</h3><p>Jam 2 pagi atau hari Minggu, balasan keluar dalam hitungan detik. Bahasanya natural, pakai “Kak”, langsung menjawab yang ditanya, lalu mengarahkan ke booking.</p></div>
+    <div class="step"><span class="n">3</span><h3>Yang sensitif, admin yang pegang</h3><p>Pertanyaan medis, komplain, atau hal di luar info klinik langsung diteruskan ke admin, lengkap dengan ringkasannya. Satu klik, admin ambil alih.</p></div>
   </div>
-</div></section>
-
-<section class="band blush" id="pilot"><div class="wrap">
-  <h2>Pilot founding untuk 3 klinik pertama.</h2>
-  <div class="cols">
-    <div><h3>Yang kami kerjakan</h3><ul class="check">
-      <li>Satu lokasi, satu nomor WhatsApp utama + DM Instagram</li>
-      <li>Chat dibalas 08.00–22.00 setiap hari: admin Anda pegang jam kerja, kami pegang malam, akhir pekan, dan follow-up. Di luar jam itu ada balasan otomatis.</li>
-      <li>FAQ & kisaran harga resmi, disetujui klinik sebelum dipakai</li>
-      <li>Label status setiap chat: baru, dibalas, tertarik, booking, tidak lanjut</li>
-      <li>Jadwal follow-up untuk chat yang berhenti setelah tanya harga</li>
-      <li>Konfirmasi & pengingat booking lewat WhatsApp resmi, dengan izin pasien</li>
-      <li>Selalu ada jalur cepat ke admin manusia</li>
-      <li>Laporan mingguan: jumlah chat, waktu balas, follow-up, booking, no-show</li>
+  <div class="dd">
+    <div class="card yes"><h3>Tugas AI-mu</h3><ul>
+      <li>Membalas setiap chat dalam hitungan detik, termasuk malam, Sabtu-Minggu, dan tanggal merah</li>
+      <li>Menjawab harga, promo, jadwal, dan lokasi persis sesuai info yang kamu setujui</li>
+      <li>Menawarkan slot, mengumpulkan data booking, lalu mengirim ringkasannya ke admin</li>
+      <li>Tetap di topik klinik. Ditanya di luar itu, AI sopan mengarahkan balik</li>
     </ul></div>
-    <div><h3>Yang tidak kami lakukan</h3><ul class="check no">
-      <li>Menjawab pertanyaan medis, diagnosis, atau rekomendasi treatment (selalu diteruskan ke dokter/staf klinik)</li>
-      <li>Menyimpan rekam medis, riwayat kesehatan, atau foto pasien</li>
-      <li>Memakai WhatsApp tidak resmi atau blast massal</li>
-      <li>Menulis promo diskon atau testimoni pasien untuk iklan klinik</li>
-      <li>Menjanjikan kenaikan omzet sebelum baseline diukur</li>
+    <div class="card no"><h3>Batas yang tidak pernah dilanggar</h3><ul>
+      <li>Memberi diagnosis, saran medis, atau rekomendasi treatment</li>
+      <li>Mengarang harga atau promo yang tidak ada di daftar klinikmu</li>
+      <li>Berbohong saat pasien bertanya apakah ini bot</li>
+      <li>Meminta NIK, nomor kartu, rekam medis, atau foto keluhan</li>
     </ul></div>
   </div>
-  <div class="price">
-    <div class="card hot"><span class="slots">3 slot founding</span><h3>Pilot 30 hari</h3><div class="amt">Rp1.250.000 <span>/ 30 hari</span></div><p>Termasuk audit, setup alur, SOP admin, baseline, dan 4 laporan mingguan.</p><a class="btn pri" href="#audit">Mulai dari audit gratis</a></div>
-    <div class="card"><h3>Desk bulanan</h3><div class="amt">Rp1.750.000 <span>/ bulan</span></div><p>Setelah pilot. <b>Biaya setup Rp1.500.000 gratis</b> untuk klinik pilot, dan harga dikunci 6 bulan. Berhenti kapan saja dengan pemberitahuan 30 hari.</p><a class="btn sec" href="#faq">Lihat FAQ</a></div>
-  </div>
-  <div class="guar"><b>Jaminan pilot:</b> di minggu pertama kita sepakati dua angka: median waktu balas pertama (termasuk malam dan akhir pekan), dan persentase chat diam yang di-follow-up dalam 24 jam. Jika di minggu ke-4 keduanya tidak lebih baik dari baseline, bulan berikutnya gratis.</div>
 </div></section>
 
-<section class="band" id="kami"><div class="wrap">
-  <div style="max-width:820px">
-    <h2 style="font-size:clamp(22px,2.6vw,30px)">Siapa di balik Meja Depan</h2>
-    <p class="lede" style="margin-top:10px">Meja Depan adalah layanan dari <b>PT Total Inti Data Indonesia</b>. Selama masa pilot, chat klinik Anda kami balas sendiri, bukan oleh bot dan bukan oleh pihak ketiga. Setiap kerja sama dibuat dengan perjanjian tertulis atas nama perusahaan.</p>
+<section class="band" id="hitung"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Hitung sendiri</span>
+    <h2>Berapa calon pasien yang bocor dari klinikmu tiap bulan?</h2>
+    <p class="lede">Isi dengan angka klinikmu sendiri. Rumusnya sederhana dan kelihatan semua.</p>
+  </div>
+  <div class="calc">
+    <div class="in-card">
+      <div class="field"><div class="top"><label for="cChat">Chat baru per hari</label><output id="oChat">20</output></div><input type="range" id="cChat" min="5" max="150" step="5" value="20"></div>
+      <div class="field"><div class="top"><label for="cOff">Masuk di luar jam kerja</label><output id="oOff">40%</output></div><input type="range" id="cOff" min="10" max="80" step="5" value="40"><small>Malam, akhir pekan, dan tanggal merah.</small></div>
+      <div class="field"><div class="top"><label for="cLost">Batal booking karena telat dibalas</label><output id="oLost">10%</output></div><input type="range" id="cLost" min="2" max="40" step="1" value="10"><small>Perkiraanmu sendiri. Pasien yang sudah tanya, lalu pindah ke klinik lain.</small></div>
+      <div class="field"><div class="top"><label for="cVal">Rata-rata nilai 1 treatment</label><output id="oVal">Rp500 rb</output></div><input type="range" id="cVal" min="150000" max="5000000" step="50000" value="500000"></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <span class="lbl">Calon pasien yang hilang per bulan</span>
+      <span class="big" id="rN">± 24</span>
+      <span class="mid" id="rRp">≈ Rp12 jt omzet</span>
+      <hr>
+      <p class="pay">Meja Depan Rp1,25 jt/bulan. <b id="rBe">Balik modal dari 3 booking.</b></p>
+      <small>Rumus: chat/hari × 30 × % di luar jam kerja × % batal. Perkiraan dari angkamu, bukan janji hasil.</small>
+      <a class="btn pri" href="#demo">Lihat demonya</a>
+    </div>
   </div>
 </div></section>
 
-<section class="band formband" id="audit"><div class="wrap formgrid">
-  <div>
-    <h2>Minta audit respons gratis</h2>
-    <p class="lede">Untuk owner dan pengelola klinik. Hasil dikirim via WhatsApp maks. 3 hari kerja.</p>
-    <div class="report" aria-label="Contoh isi laporan audit">
-      <b>Contoh laporan audit (1 halaman)</b>
-      <div><span>Waktu balas pertama</span><span class="bad">3 jam 12 menit</span></div>
-      <div><span>Follow-up setelah tanya harga</span><span class="bad">Tidak ada</span></div>
-      <div><span>Langkah sampai slot booking</span><span>6 pesan</span></div>
-      <div><span>Perbaikan minggu ini</span><span>3 langkah</span></div>
-      <p>Angka ilustrasi. Chat uji disebutkan jelas di laporan.</p>
+<section class="band sageband" id="harga"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Harga</span>
+    <h2>Harga founding untuk 5 klinik pertama</h2>
+    <p class="lede">Kami sengaja membatasi 5 klinik supaya setiap setup kami pegang sendiri, dari awal sampai jalan.</p>
+  </div>
+  <div class="price-card">
+    <div class="l">
+      <span class="badge">Sisa 5 slot founding</span>
+      <div class="amount">Rp1.250.000 <span>/ bulan</span></div>
+      <p class="strike">Harga normal Rp1.750.000 / bulan</p>
+      <ul class="incl">
+        <li>Satu nomor WhatsApp klinik, dengan nama klinikmu</li>
+        <li>Setup basis pengetahuan klinik (gratis, normal Rp1,5 jt)</li>
+        <li>Kotak masuk bersama untuk admin, dengan tombol ambil alih</li>
+        <li>Ringkasan chat siap booking dan yang perlu admin</li>
+        <li>Ganti harga &amp; promo kapan saja, cukup chat ke kami</li>
+      </ul>
+    </div>
+    <div class="r">
+      <h3>Biaya lain yang perlu kamu tahu</h3>
+      <p class="muted" style="font-size:15px">WhatsApp resmi (Meta) mengenakan tarif per pesan untuk jenis pesan tertentu, misalnya pengingat dan promo. Tarif ini dibayar klinik langsung ke Meta, tanpa markup dari kami. Kami bantu hitung perkiraannya sebelum mulai.</p>
+      <p class="muted" style="font-size:15px;margin-top:10px">Bayar bulanan, berhenti kapan saja dengan pemberitahuan 30 hari.</p>
+      <a class="btn pri" href="#demo" style="margin-top:16px;align-self:flex-start">Lihat demo dulu</a>
     </div>
   </div>
-  <form id="f" novalidate>
-    <div class="two fld">
-      <label for="nama">Nama Anda<input id="nama" name="nama" autocomplete="name" required></label>
-      <label for="wa">Nomor WhatsApp<input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx" required></label>
-    </div>
-    <label class="fld" for="ig">Instagram klinik<input id="ig" name="ig" placeholder="@namaklinik" autocapitalize="none" required></label>
-    <div class="two fld">
-      <label for="peran">Peran Anda<select id="peran" name="peran" required><option value="">Pilih</option><option>Owner / Founder</option><option>Manager / Operasional</option><option>Admin / Resepsionis</option><option>Dokter / Terapis</option><option>Agency / Konsultan</option></select></label>
-      <label for="vol">Chat baru per hari<select id="vol" name="vol" required><option value="">Pilih</option><option>Kurang dari 3</option><option>3–10</option><option>11–30</option><option>Lebih dari 30</option><option>Tidak tahu</option></select></label>
-    </div>
-    <label class="cb fld" for="c1"><input type="checkbox" id="c1" name="c1" required><span>Saya setuju dihubungi via WhatsApp/telepon untuk menerima hasil audit dan membahas layanan terkait. Saya bisa berhenti kapan saja dengan membalas "STOP".</span></label>
-    <label class="cb fld" for="c2"><input type="checkbox" id="c2" name="c2" required><span>Saya pemilik/pengelola klinik ini dan mengizinkan 1 pesan uji ke WhatsApp/Instagram klinik. Pesan uji tidak berisi data pasien.</span></label>
-    <p class="err fld" id="err" role="alert"></p>
-    <button class="btn pri fld" type="submit" id="send">Kirim permintaan audit</button>
-    <p class="fld" style="font-size:13px;color:var(--mute)">Dengan mengirim, Anda menyetujui <a href="privacy.html">kebijakan privasi</a> kami.</p>
-    <div class="done" id="done" role="status">
-      <h3>Terima kasih, permintaan audit diterima.</h3>
-      <p id="doneText">Kami menghubungi Anda via WhatsApp dalam 1 hari kerja untuk konfirmasi jadwal chat uji.</p>
-      <a class="btn pri" id="waSend" href="#" target="_blank" rel="noopener" hidden>Kirim ke WhatsApp kami</a>
-    </div>
-  </form>
 </div></section>
 
-<section class="band faq" id="faq"><div class="wrap">
+<section class="band" id="demo"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">Demo gratis</span>
+    <h2>Lihat sendiri sebelum memutuskan.</h2>
+    <p class="lede">Chat kami di WhatsApp. Kami tunjukkan langsung cara AI membalas pasien, menawarkan jadwal, dan menyerahkan pertanyaan medis ke admin, pakai contoh klinik seperti punyamu.</p>
+  </div>
+  <div class="demo">
+    <div class="panel hot">
+      <h3>Minta demo lewat WhatsApp</h3>
+      <p class="muted">Dibalas tim Meja Depan. Gratis, tanpa komitmen.</p>
+      <div class="ctas" style="margin-top:18px"><a class="btn pri" id="demoBtn" href="https://wa.me/6287730003182?text=Halo%2C%20saya%20mau%20lihat%20demo%20Meja%20Depan." target="_blank" rel="noopener">Chat kami di WhatsApp</a></div>
+      <div class="qr">
+        <div class="try">💬 <span><b>Di demo:</b> AI menjawab harga dan menawarkan slot booking</span></div>
+        <div class="try">🩺 <span><b>Di demo:</b> pertanyaan medis diserahkan ke admin</span></div>
+        <div class="try">🔁 <span><b>Di demo:</b> admin ambil alih chat dalam satu klik</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Atau biar kami yang hubungi</h3>
+      <p class="muted">Untuk owner dan pengelola klinik. Kami balas via WhatsApp dalam 1 hari kerja.</p>
+      <form id="f" novalidate>
+        <label>Nama kamu<input name="nama" autocomplete="name" required></label>
+        <label>Nomor WhatsApp<input name="wa" inputmode="tel" autocomplete="tel" placeholder="08…" required></label>
+        <label>Instagram klinik<input name="ig" placeholder="@namaklinik" required></label>
+        <label>Peran kamu<select name="peran" required><option value="">Pilih</option><option>Owner / Founder</option><option>Manager / Operasional</option><option>Admin / Resepsionis</option><option>Dokter / Terapis</option><option>Agency / Konsultan</option></select></label>
+        <label>Chat baru per hari<select name="vol" required><option value="">Pilih</option><option>Kurang dari 10</option><option>10–30</option><option>31–80</option><option>Lebih dari 80</option><option>Tidak tahu</option></select></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="ok" required><span>Saya setuju dihubungi via WhatsApp/telepon soal layanan ini. Saya bisa berhenti kapan saja dengan membalas "STOP".</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn pri" id="send" type="submit">Hubungi saya</button>
+        <small class="note">Dengan mengirim, kamu menyetujui <a href="privacy.html">kebijakan privasi</a> kami.</small>
+      </form>
+      <div class="done" id="done" role="status"><h3 style="margin-top:18px">Terima kasih, sudah kami terima.</h3><p class="muted" id="doneText">Kami hubungi kamu via WhatsApp dalam 1 hari kerja.</p><a class="btn pri" id="waSend" href="#" target="_blank" rel="noopener" hidden style="margin-top:14px">Kirim ke WhatsApp kami</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band neutral" id="faq"><div class="wrap" style="max-width:860px">
   <h2>Pertanyaan yang sering diajukan</h2>
-  <div style="margin-top:16px">
-    <details><summary>Apakah ini chatbot AI?</summary><p>Bukan hanya itu. Otomasi menjawab pertanyaan berulang yang jawabannya sudah disetujui klinik, dan selalu ada jalur ke admin manusia. Follow-up, laporan, dan perbaikan alur dijalankan dan diawasi oleh tim kami. Pertanyaan medis selalu diteruskan ke staf klinik.</p></details>
-    <details><summary>Jam berapa chat dibalas?</summary><p>08.00–22.00 setiap hari, termasuk Sabtu, Minggu, dan tanggal merah. Admin klinik tetap memegang jam kerja; kami memegang malam, akhir pekan, dan follow-up. Chat yang masuk setelah 22.00 mendapat balasan otomatis bahwa pesan sudah diterima, lalu dibalas lengkap mulai 08.00. Konfirmasi booking tetap dilakukan admin klinik.</p></details>
-    <details><summary>Klinik saya menerima chat uji sebelum saya minta audit. Kenapa?</summary><p>Sebagian audit kami lakukan lebih dulu, dengan 1 pertanyaan umum soal harga atau jadwal, seperti calon pasien biasa. Kami tidak mengarang keluhan medis, tidak membuat booking palsu, dan selalu memberi tahu owner bahwa chat itu dari kami. Yang kami catat hanya jam kirim dan jam balas, bukan isi percakapan atau data siapa pun.</p></details>
-    <details><summary>Apakah harus ganti nomor WhatsApp?</summary><p>Tidak. Pilot dimulai dengan nomor yang sudah dipakai klinik. Jika nanti perlu WhatsApp Business Platform resmi, akunnya tetap milik dan atas nama klinik, dan kami bekerja sebagai pihak yang Anda beri akses.</p></details>
-    <details><summary>Ada biaya lain selain biaya layanan?</summary><p>Jika klinik memakai WhatsApp Business Platform resmi, Meta mengenakan biaya per pesan (misalnya pengingat booking). Biaya ini dibayar klinik langsung sesuai tarif resmi, tanpa markup dari kami. Pilot bisa berjalan dengan aplikasi WhatsApp Business yang sudah ada.</p></details>
-    <details><summary>Bagaimana dengan data pasien?</summary><p>Kami hanya mencatat data operasional (status chat, waktu balas, jadwal). Kami tidak menyimpan rekam medis, riwayat kesehatan, atau foto. Data kesehatan adalah data pribadi spesifik menurut UU PDP No. 27/2022. Sebelum pilot, kita tandatangani perjanjian pemrosesan data: klinik sebagai pengendali, kami sebagai prosesor.</p></details>
-    <details><summary>Klinik saya sudah pakai software chatbot atau CRM.</summary><p>Kami bisa menjalankan alat yang sudah Anda pakai. Banyak klinik punya alatnya, tetapi tidak ada yang bertanggung jawab memastikan setiap chat di-follow-up. Itu bagian kami.</p></details>
-    <details><summary>Berapa lama sampai berjalan?</summary><p>Audit maks. 3 hari kerja. Pilot berjalan dalam 7 hari setelah pembayaran: minggu pertama untuk baseline dan setup, tiga minggu berikutnya alur berjalan penuh.</p></details>
-    <details><summary>Bagaimana kalau hasilnya tidak membaik?</summary><p>Kami bandingkan minggu ke-4 dengan baseline minggu pertama memakai dua angka yang disepakati di awal. Jika keduanya tidak membaik, bulan berikutnya gratis. Setelah pilot tidak ada kontrak jangka panjang: layanan bulanan bisa dihentikan dengan pemberitahuan 30 hari.</p></details>
+  <div style="margin-top:22px">
+    <details><summary>Pasien sadar nggak kalau yang balas AI?</summary><p>Gaya balasannya bisa diatur sesuai kebutuhan klinikmu: singkat, ramah, pakai “Kak”, dan langsung menjawab yang ditanya. Nama yang muncul tetap nama klinikmu. Kalau pasien bertanya langsung apakah ini bot, AI menjawab jujur dan menawarkan untuk disambungkan ke admin.</p></details>
+    <details><summary>Bagaimana kalau AI salah jawab?</summary><p>AI hanya menjawab dari info yang sudah kamu setujui. Kalau pertanyaannya tidak tercakup, AI tidak menebak: ia berhenti membalas dan meneruskan chat ke admin. Semua percakapan bisa kamu lihat dan ambil alih kapan saja.</p></details>
+    <details><summary>Pertanyaan medis bagaimana?</summary><p>Secara bawaan, semua pertanyaan medis diteruskan ke admin dan dokter klinikmu. Kalau dokter klinikmu mau, AI juga bisa menjawab pertanyaan medis umum yang jawabannya sudah ditulis atau disetujui dokter, misalnya persiapan sebelum treatment atau perawatan setelahnya. AI tetap tidak memberi diagnosis dan tidak menyarankan treatment untuk kondisi pasien tertentu.</p></details>
+    <details><summary>Bagaimana dengan DM Instagram?</summary><p>Saat ini AI membalas WhatsApp. Balasan DM Instagram sedang kami siapkan.</p></details>
+    <details><summary>Bagaimana dengan data pasien?</summary><p>AI tidak meminta rekam medis, riwayat kesehatan, foto, atau nomor identitas. Percakapan disimpan untuk keperluan layanan klinikmu dan diproses oleh penyedia AI kami untuk membuat balasan. Data kesehatan adalah data pribadi spesifik menurut UU PDP No. 27/2022, jadi sebelum mulai kita tandatangani perjanjian pemrosesan data: klinik sebagai pengendali, kami sebagai prosesor.</p></details>
   </div>
 </div></section>
 
-<section class="band blush priv" id="privasi"><div class="wrap">
-  <h3>Kebijakan privasi (ringkas)</h3>
-  <p>Berlaku untuk formulir di halaman ini dan formulir iklan Meta kami.</p>
-  <ol>
-    <li><b>Data yang dikumpulkan:</b> nama, nomor WhatsApp, akun Instagram klinik, peran, dan jawaban kualifikasi. Kami tidak meminta data pasien atau data kesehatan.</li>
-    <li><b>Tujuan:</b> mengirim hasil audit dan menghubungi Anda terkait layanan, hanya jika Anda mencentang persetujuan.</li>
-    <li><b>Penyimpanan:</b> disimpan dengan akses terbatas maksimal 12 bulan, lalu dihapus.</li>
-    <li><b>Hak Anda:</b> meminta salinan, koreksi, atau penghapusan data, dan berhenti dihubungi kapan saja dengan membalas "STOP".</li>
-    <li><b>Kontak:</b> admin@mejadepan.my.id</li>
-  </ol>
-  <p style="margin-top:12px"><a href="privacy.html">Baca kebijakan privasi lengkap</a></p>
-</div></section>
-
-<footer class="site band"><div class="wrap">
-  <div><b style="color:#fff">Meja Depan</b><p style="margin-top:6px">Layanan alur chat-ke-booking untuk klinik kecantikan & estetika di Jabodetabek.</p><p style="margin-top:6px">Dikelola oleh PT Total Inti Data Indonesia.</p></div>
-  <div><p>WhatsApp: <a href="https://wa.me/6287730003182">+62 877-3000-3182</a></p><p>Email: <a href="mailto:admin@mejadepan.my.id">admin@mejadepan.my.id</a></p><p>Instagram: <a href="https://www.instagram.com/mejadepan.id/" rel="noopener" target="_blank">@mejadepan.id</a></p><p><a href="privacy.html">Kebijakan privasi</a></p></div>
+<footer class="site"><div class="wrap">
+  <div><b>Meja Depan</b><p>Admin chat AI untuk WhatsApp klinik estetika di Jabodetabek.</p><p>Dikelola oleh PT Total Inti Data Indonesia.</p></div>
+  <div><p>WhatsApp: <a href="https://wa.me/6287730003182">+62 877-3000-3182</a></p><p>Email: <a href="mailto:admin@mejadepan.my.id">admin@mejadepan.my.id</a></p><p>Instagram: <a href="https://www.instagram.com/mejadepan.id/" target="_blank" rel="noopener">@mejadepan.id</a></p><p><a href="https://app.mejadepan.my.id/login">Masuk dashboard (klien)</a></p><p><a href="privacy.html">Kebijakan privasi</a></p></div>
 </div></footer>
-
-<a class="wa" id="waFab" href="#audit" aria-label="Chat via WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Chat via WhatsApp</span></a>
 
 <script>
 {
   /* === Ganti sebelum tayang ===
-     WA_NUMBER: nomor WhatsApp bisnis Anda, format 62xxxxxxxxxx (tanpa + atau 0 di depan).
-     ENDPOINT:  URL penerima formulir (Google Apps Script yang menulis ke Google Sheets,
-                webhook n8n/Make, atau Formspree). Kosongkan untuk mode WhatsApp saja.
-                Endpoint harus membalas status 2xx dengan header CORS (Apps Script web app
-                dan Formspree sudah begitu). Uji sekali sebelum tayang: isi formulir, lalu cek
-                barisnya benar-benar masuk ke Google Sheets. */
+     DEMO_WA:   nomor WhatsApp klinik demo (62xxxxxxxxxx). Kosong = tombol demo membuka DM Instagram.
+     WA_NUMBER: nomor WhatsApp bisnis untuk formulir.
+     ENDPOINT:  URL penerima formulir (Apps Script → Google Sheets, dsb). Kosong = mode WhatsApp saja.
+     PRICE:     harga bulanan untuk kalkulator balik modal. */
+  const DEMO_WA = '';
   const WA_NUMBER = '6287730003182';
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://app.mejadepan.my.id/api/leads';
+  const PRICE = 1250000;
 
-  const f = document.getElementById('f');
-  const err = document.getElementById('err');
-  const done = document.getElementById('done');
-  const send = document.getElementById('send');
-  const waSend = document.getElementById('waSend');
-  const fab = document.getElementById('waFab');
+  const root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('md-theme', root.dataset.theme); } catch (e) {}
+  });
+  if (DEMO_WA) document.getElementById('demoBtn').href = 'https://wa.me/' + DEMO_WA + '?text=' + encodeURIComponent('Halo kak, mau tanya treatment');
 
-  if (WA_NUMBER) fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo, saya ingin tanya soal audit respons klinik');
-
-  const sent = (msg) => {
-    f.classList.add('sent');
-    done.classList.add('on');
-    if (msg) document.getElementById('doneText').textContent = msg;
-    done.scrollIntoView({ block: 'nearest' });
-    /* Meta Pixel: if (window.fbq) fbq('track', 'Lead'); */
+  /* calculator */
+  const $ = (id) => document.getElementById(id);
+  const rp = (n) => n >= 1e9 ? 'Rp' + (n / 1e9).toFixed(1).replace('.', ',') + ' M' : n >= 1e6 ? 'Rp' + (Math.round(n / 1e5) / 10).toString().replace('.', ',') + ' jt' : 'Rp' + Math.round(n / 1e3) + ' rb';
+  const calc = () => {
+    const chat = +$('cChat').value, off = +$('cOff').value / 100, lost = +$('cLost').value / 100, val = +$('cVal').value;
+    $('oChat').textContent = chat; $('oOff').textContent = Math.round(off * 100) + '%'; $('oLost').textContent = Math.round(lost * 100) + '%'; $('oVal').textContent = rp(val);
+    const n = Math.round(chat * 30 * off * lost);
+    $('rN').textContent = '± ' + n;
+    $('rRp').textContent = '≈ ' + rp(n * val) + ' omzet';
+    $('rBe').textContent = 'Balik modal dari ' + Math.max(1, Math.ceil(PRICE / val)) + ' booking.';
   };
+  ['cChat', 'cOff', 'cLost', 'cVal'].forEach((id) => $(id).addEventListener('input', calc));
+  calc();
 
+  /* form */
+  const f = $('f'), err = $('err'), done = $('done'), send = $('send'), waSend = $('waSend');
+  const sent = (msg) => { f.classList.add('sent'); done.classList.add('on'); if (msg) $('doneText').textContent = msg; done.scrollIntoView({ block: 'nearest' }); /* if (window.fbq) fbq('track','Lead'); */ };
   let busy = false;
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (busy) return;
     const bad = [...f.querySelectorAll('[required]')].find((el) => el.type === 'checkbox' ? !el.checked : !el.value.trim());
-    if (bad) {
-      err.textContent = bad.type === 'checkbox' ? 'Mohon centang kedua persetujuan untuk melanjutkan.' : 'Mohon lengkapi semua kolom.';
-      bad.focus();
-      return;
-    }
+    if (bad) { err.textContent = bad.type === 'checkbox' ? 'Centang persetujuan dulu ya.' : 'Lengkapi semua kolom dulu ya.'; bad.focus(); return; }
     const wa = f.wa.value.replace(/[^0-9]/g, '');
     if (wa.length < 9) { err.textContent = 'Nomor WhatsApp sepertinya belum lengkap.'; f.wa.focus(); return; }
     err.textContent = '';
-    const data = { nama: f.nama.value.trim(), wa, ig: f.ig.value.trim(), peran: f.peran.value, vol: f.vol.value, consent_contact: true, consent_test_chat: true, waktu: new Date().toISOString() };
-
+    const data = { nama: f.nama.value.trim(), wa, ig: f.ig.value.trim(), peran: f.peran.value, vol: f.vol.value, consent_contact: true, sumber: 'landing-v2', website: f.website.value, waktu: new Date().toISOString() };
     if (ENDPOINT) {
       busy = true; send.disabled = true; send.textContent = 'Mengirim…';
-      let ok = false;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      try {
-        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctrl.signal });
-        ok = res.ok;
-      } catch (_) {
-        ok = false;
-      } finally {
-        clearTimeout(timer);
-        busy = false; send.disabled = false; send.textContent = 'Kirim permintaan audit';
-      }
+      let ok = false; const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
+      try { const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctrl.signal }); ok = res.ok; }
+      catch (_) { ok = false; }
+      finally { clearTimeout(timer); busy = false; send.disabled = false; send.textContent = 'Hubungi saya'; }
       if (ok) { sent(); return; }
-      /* Gagal kirim: jangan tampilkan "terima kasih". Pakai WhatsApp jika tersedia, jika tidak minta coba lagi. */
-      if (!WA_NUMBER) {
-        err.textContent = 'Maaf, permintaan belum terkirim. Coba lagi sebentar lagi, atau hubungi kami lewat Instagram @mejadepan.id.';
-        return;
-      }
+      if (!WA_NUMBER) { err.textContent = 'Maaf, belum terkirim. Coba lagi, atau DM kami di Instagram @mejadepan.id.'; return; }
     }
     if (WA_NUMBER) {
-      const text = 'Halo, saya ingin audit respons gratis.\nNama: ' + data.nama + '\nIG klinik: ' + data.ig + '\nPeran: ' + data.peran + '\nChat baru/hari: ' + data.vol + '\nSaya setuju dihubungi & mengizinkan 1 chat uji.';
+      const text = 'Halo, saya tertarik dengan Meja Depan.\nNama: ' + data.nama + '\nIG klinik: ' + data.ig + '\nPeran: ' + data.peran + '\nChat baru/hari: ' + data.vol;
       waSend.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
       waSend.hidden = false;
       sent('Satu langkah lagi: tekan tombol di bawah untuk mengirim data ini ke WhatsApp kami.');
       return;
     }
-    /* Hanya tercapai jika ENDPOINT dan WA_NUMBER sama-sama kosong (mockup). */
-    sent('Mode contoh: isi WA_NUMBER atau ENDPOINT di kode agar data benar-benar terkirim.');
+    sent('Mode contoh: isi WA_NUMBER atau ENDPOINT agar data benar-benar terkirim.');
   });
-
-  /* Hide the floating WhatsApp button while the form is on screen so it never covers the submit button. */
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([en]) => fab.classList.toggle('hide', en.isIntersecting), { threshold: 0.15 }).observe(document.getElementById('audit'));
-  }
 }
 </script>
 </body>
