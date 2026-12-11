@@ -43,10 +43,10 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 <nav aria-label="Utama"><a href="index.html">← Meja Depan</a></nav>
 <main>
   <h1>Kebijakan Privasi</h1>
-  <p class="meta">Berlaku sejak 9 Desember 2026 · Versi 1</p>
+  <p class="meta">Berlaku sejak 11 Desember 2026 · Versi 2</p>
 
   <div class="box">
-    <p><b>Ringkasnya:</b> kami hanya mengumpulkan data pengelola klinik yang meminta audit atau menghubungi kami, untuk mengirim hasil audit dan membahas layanan. Kami tidak meminta data pasien atau data kesehatan di situs ini. Anda bisa meminta data Anda dihapus atau berhenti dihubungi kapan saja dengan membalas "STOP".</p>
+    <p><b>Ringkasnya:</b> kami hanya mengumpulkan data pengelola klinik yang meminta audit atau menghubungi kami, untuk mengirim hasil audit dan membahas layanan. Kami tidak meminta data pasien atau data kesehatan di situs ini. Anda bisa meminta data Anda dihapus atau berhenti dihubungi kapan saja dengan membalas "STOP". Chat ke WhatsApp Meja Depan dapat dibalas lebih dulu oleh asisten AI, dan tim kami bisa mengambil alih kapan saja.</p>
   </div>
 
   <h2>1. Siapa kami</h2>
@@ -59,16 +59,18 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
       <tr><td>Nama, nomor WhatsApp, nama dan akun Instagram klinik, peran Anda di klinik</td><td>Formulir di situs ini, formulir iklan Meta, atau chat dengan kami</td></tr>
       <tr><td>Jawaban kualifikasi (jumlah chat per hari, iklan berbayar, kisaran harga treatment, dan sejenisnya)</td><td>Formulir di situs ini atau formulir iklan Meta</td></tr>
       <tr><td>Persetujuan yang Anda centang, beserta waktunya</td><td>Formulir</td></tr>
-      <tr><td>Hasil audit: jam chat uji dikirim, jam dibalas, dan ada atau tidaknya follow-up dari nomor bisnis klinik. Kami tidak menyimpan isi percakapan.</td><td>Chat uji ke WhatsApp atau Instagram klinik</td></tr>
+      <tr><td>Isi chat Anda dengan WhatsApp Meja Depan, termasuk saat mencoba demo, beserta nama profil dan nomor WhatsApp Anda</td><td>Chat Anda ke nomor WhatsApp kami</td></tr>
+      <tr><td>Hasil audit: jam chat uji dikirim, jam dibalas, dan ada atau tidaknya follow-up dari nomor bisnis klinik. Untuk audit, kami tidak menyimpan isi percakapan dengan klinik.</td><td>Chat uji ke WhatsApp atau Instagram klinik</td></tr>
       <tr><td>Data kunjungan situs dan iklan (jika Meta Pixel dipasang)</td><td>Cookie dan Pixel Meta di browser Anda</td></tr>
     </tbody>
   </table>
-  <p>Kami tidak meminta data pasien, data kesehatan, foto, nomor KTP, atau data kartu pembayaran di situs ini.</p>
+  <p>Kami tidak meminta data pasien, data kesehatan, foto, nomor KTP, atau data kartu pembayaran di situs ini. Saat mencoba demo lewat WhatsApp, mohon jangan mengirim data kesehatan pribadi yang sebenarnya.</p>
 
   <h2>3. Untuk apa data digunakan</h2>
   <ul>
     <li><b>Mengirim hasil audit dan membahas layanan:</b> berdasarkan persetujuan Anda (centang pertama di formulir).</li>
     <li><b>Mengirim 1 chat uji ke klinik:</b> berdasarkan izin Anda (centang kedua). Sebagian audit kami lakukan lebih dulu sebelum diminta, dengan 1 pertanyaan umum ke nomor bisnis klinik. Kami selalu memberi tahu owner bahwa chat itu dari kami dan hanya mencatat jam kirim dan jam balas.</li>
+    <li><b>Membalas chat Anda di WhatsApp kami:</b> untuk menanggapi permintaan Anda. Balasan dapat disusun otomatis oleh asisten AI yang tidak mengaku sebagai manusia, dan tim kami dapat membaca percakapan serta mengambil alih.</li>
     <li><b>Mengukur iklan kami:</b> jika Meta Pixel dipasang, untuk mengetahui iklan mana yang menghasilkan permintaan audit.</li>
     <li><b>Statistik gabungan:</b> angka seperti "median waktu balas 30 klinik di Jakarta" yang tidak menyebut nama klinik atau orang mana pun.</li>
   </ul>
@@ -80,7 +82,8 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
     <li>Meta (Facebook, Instagram, WhatsApp): formulir iklan dan percakapan.</li>
     <li>Google (Google Sheets, Apps Script, dan Gmail): pencatatan permintaan audit dan email.</li>
     <li>Cloudflare: menayangkan situs ini dan meneruskan email ke kotak masuk kami.</li>
-    <li>Supabase dan Vercel: menyimpan data formulir di situs ini dan menjalankan dashboard layanan kami.</li>
+    <li>Supabase dan Vercel: menyimpan data formulir di situs ini dan isi percakapan WhatsApp, serta menjalankan dashboard layanan kami.</li>
+    <li>Anthropic (Claude): memproses isi chat WhatsApp untuk menyusun balasan otomatis. Sesuai ketentuan layanan API Anthropic, isi chat tidak dipakai untuk melatih model mereka.</li>
   </ul>
   <p>Server layanan tersebut dapat berada di luar Indonesia. Dengan mengirim formulir, Anda menyetujui transfer tersebut. Kami hanya memakai penyedia yang menerapkan pengamanan data yang wajar.</p>
 
@@ -99,7 +102,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
   <p>Kirim permintaan ke admin@mejadepan.my.id atau WhatsApp <a href="https://wa.me/6287730003182">+62 877-3000-3182</a>. Kami menanggapi paling lambat 3 x 24 jam.</p>
 
   <h2>8. Jika Anda menjadi klien kami</h2>
-  <p>Saat kami mengelola chat pasien untuk sebuah klinik, klinik adalah pengendali data dan kami adalah pemroses yang bertindak atas instruksi klinik. Hal ini diatur dalam perjanjian pemrosesan data yang ditandatangani sebelum layanan dimulai. Pasien yang ingin menggunakan haknya dapat menghubungi klinik yang bersangkutan.</p>
+  <p>Saat kami mengelola chat pasien untuk sebuah klinik, klinik adalah pengendali data dan kami adalah pemroses yang bertindak atas instruksi klinik. Penyedia pada bagian 4, termasuk Anthropic untuk balasan AI, bertindak sebagai sub-pemroses. Hal ini diatur dalam perjanjian pemrosesan data yang ditandatangani sebelum layanan dimulai. Pasien yang ingin menggunakan haknya dapat menghubungi klinik yang bersangkutan.</p>
 
   <h2>9. Perubahan kebijakan</h2>
   <p>Jika kebijakan ini berubah, kami memperbarui tanggal berlaku di atas. Perubahan penting kami sampaikan kepada orang yang sedang berhubungan dengan kami.</p>
