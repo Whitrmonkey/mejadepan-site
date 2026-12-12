@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Meja Depan · Admin chat AI untuk WhatsApp klinik estetika</title>
 <meta name="description" content="Chat calon pasien dibalas dalam hitungan detik, jam berapa pun. Meja Depan menjawab harga dan jadwal, mencatat booking, dan meneruskan pertanyaan medis ke admin dan doktermu.">
 <!-- DRAFT v2, belum tayang. Saat tayang: pasang Meta Pixel dan kirim event "Lead" di fungsi sent(). -->
@@ -69,8 +70,8 @@ small.note{display:block;font-size:13px;color:var(--sub)}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px max(5vw,18px)}
 nav .wrap{display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans";text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo i{--s:28px;width:var(--s);height:var(--s);border-radius:28% 28% 28% 8%;background:var(--acc);position:relative;flex:none}
-.logo i::after{content:"";position:absolute;left:30%;top:30%;width:40%;height:22%;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
+.logo svg{width:28px;height:28px;flex:none}
+.logo svg .b{fill:var(--acc)}
 nav .links{display:flex;gap:22px;font-size:15px}
 nav .links a{text-decoration:none;color:var(--sub)}
 nav .links a:hover{color:var(--ink)}
@@ -231,7 +232,7 @@ footer.site p{margin-top:6px}
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#"><i></i>Meja Depan</a>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="b" d="M30 21a4 4 0 0 1-4 4H11l-7 5.5V6a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4z"/><path d="M10.5 13.5l4 4 7.5-7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Meja Depan</a>
   <div class="links"><a href="#cara">Cara kerja</a><a href="#hitung">Hitung</a><a href="#harga">Harga</a><a href="#faq">FAQ</a></div>
   <a class="login" href="https://app.mejadepan.my.id/login" title="Masuk ke dashboard (khusus klien)">Masuk</a>
   <button class="theme" id="theme" aria-label="Ganti mode terang/gelap" title="Mode terang/gelap">
