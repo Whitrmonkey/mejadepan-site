@@ -12,13 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#141016);
---ink:light-dark(#1c1420,#f3ecf2);
---mute:light-dark(#5d5262,#b9aebd);
---deep:light-dark(#2b1631,#22122a);
---line:light-dark(#eadde3,#3a2c3e);
---blush:light-dark(#f8e6ea,#2a1c2c);
+--bg:#ffffff;
+--ink:#1c1420;
+--mute:#5d5262;
+--deep:#2b1631;
+--line:#eadde3;
+--blush:#f8e6ea;
 --coral:#ff5a4e}
+@media (prefers-color-scheme:dark){:root{--bg:#141016;--ink:#f3ecf2;--mute:#b9aebd;--deep:#22122a;--line:#3a2c3e;--blush:#2a1c2c}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif}
 a{color:inherit}
@@ -36,7 +37,7 @@ li{margin-bottom:6px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
 th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
-.ph{background:color-mix(in srgb,#f2b33d 30%,transparent);padding:0 4px;border-radius:4px}
+.ph{background:rgba(242,179,61,.3);padding:0 4px;border-radius:4px}
 @media(max-width:560px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid var(--line);padding:10px 0}td:first-child{font-weight:700}}
 </style>
 </head>

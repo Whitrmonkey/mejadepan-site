@@ -16,28 +16,35 @@
    warm + sage tinted bands for life. --cta passes WCAG AA with its text in both modes
    (#D63A21 + white ≈ 4.7:1; #FF6B4D + #111214 ≈ 6.7:1). --acc is decorative only. */
 :root{color-scheme:light dark;
---bg:light-dark(#F7F6F3,#111214);
---surf:light-dark(#FFFFFF,#18191C);
---surf2:light-dark(#F1EFEB,#202125);
---ink:light-dark(#1D1D20,#EDEDEF);
---sub:light-dark(#5F5D64,#A3A1A9);
---line:light-dark(#E6E3DE,#2A2B30);
---grid:light-dark(rgba(29,29,32,.05),rgba(255,255,255,.04));
---acc:light-dark(#FF5A3C,#FF7357);
---acc-ink:light-dark(#C9381F,#FF8C73);
---acct:light-dark(#FFE7E1,rgba(255,115,87,.15));
---cta:light-dark(#D63A21,#FF6B4D);
---cta-ink:light-dark(#FFFFFF,#111214);
---cta-hover:light-dark(#BF2F18,#FF8466);
---warm:light-dark(#FFF3EE,#1B1514);
---sage:light-dark(#2F8566,#5CC59C);
---saget:light-dark(#E4F2EC,rgba(92,197,156,.14));
---sageband:light-dark(#EEF6F2,#121A17);
---chat:light-dark(#EFEBE4,#0F1113);
---out:light-dark(#DDF3D6,#1D3A2F);
---shadow:light-dark(0 24px 60px rgba(60,50,40,.12),0 24px 70px rgba(0,0,0,.5))}
+--bg:#F7F6F3;
+--surf:#FFFFFF;
+--surf2:#F1EFEB;
+--ink:#1D1D20;
+--sub:#5F5D64;
+--line:#E6E3DE;
+--grid:rgba(29,29,32,.05);
+--acc:#FF5A3C;
+--acc-ink:#C9381F;
+--acct:#FFE7E1;
+--cta:#D63A21;
+--cta-ink:#FFFFFF;
+--cta-hover:#BF2F18;
+--warm:#FFF3EE;
+--sage:#2F8566;
+--saget:#E4F2EC;
+--sageband:#EEF6F2;
+--chat:#EFEBE4;
+--out:#DDF3D6;
+--shadow:0 24px 60px rgba(60,50,40,.12);
+--res-big:#FF7357;
+--res-pay:#7FDCB4}
+/* Dark values as plain variables: Safari before 17.5 (and in-app browsers on those iPhones) has no light-dark function and drops every colour that uses it. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111214;--surf:#18191C;--surf2:#202125;--ink:#EDEDEF;--sub:#A3A1A9;--line:#2A2B30;--grid:rgba(255,255,255,.04);--acc:#FF7357;--acc-ink:#FF8C73;--acct:rgba(255,115,87,.15);--cta:#FF6B4D;--cta-ink:#111214;--cta-hover:#FF8466;--warm:#1B1514;--sage:#5CC59C;--saget:rgba(92,197,156,.14);--sageband:#121A17;--chat:#0F1113;--out:#1D3A2F;--shadow:0 24px 70px rgba(0,0,0,.5);--res-big:#C9381F;--res-pay:#1F7A59}}
+:root[data-theme=dark]{--bg:#111214;--surf:#18191C;--surf2:#202125;--ink:#EDEDEF;--sub:#A3A1A9;--line:#2A2B30;--grid:rgba(255,255,255,.04);--acc:#FF7357;--acc-ink:#FF8C73;--acct:rgba(255,115,87,.15);--cta:#FF6B4D;--cta-ink:#111214;--cta-hover:#FF8466;--warm:#1B1514;--sage:#5CC59C;--saget:rgba(92,197,156,.14);--sageband:#121A17;--chat:#0F1113;--out:#1D3A2F;--shadow:0 24px 70px rgba(0,0,0,.5);--res-big:#C9381F;--res-pay:#1F7A59}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+/* Older Safari has no color-mix(): plain colours instead of see-through ones. */
+@supports not (color:color-mix(in srgb,red 50%,blue)){nav{background:var(--bg)}.btn.pri{box-shadow:none}.hero::before{display:none}.res hr{border-top-color:rgba(127,127,127,.35)}.price-card{box-shadow:var(--shadow)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -67,7 +74,7 @@ p{margin:0}
 small.note{display:block;font-size:13px;color:var(--sub)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px max(5vw,18px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px max(5vw,18px)}
 nav .wrap{display:flex;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans";text-decoration:none;margin-right:auto;white-space:nowrap}
 .logo svg{width:28px;height:28px;flex:none}
@@ -165,11 +172,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px;box-shadow:none}
 input[type=range]{width:100%;accent-color:var(--cta);min-height:auto;padding:0;border:0;background:none}
 .res{border-radius:24px;padding:clamp(24px,3vw,36px);background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px}
 .res .lbl{font-size:15px;opacity:.75}
-.res .big{font:800 clamp(44px,6vw,68px)/1 "Plus Jakarta Sans";letter-spacing:-.04em;color:light-dark(#FF7357,#C9381F)}
+.res .big{font:800 clamp(44px,6vw,68px)/1 "Plus Jakarta Sans";letter-spacing:-.04em;color:var(--res-big)}
 .res .mid{font:800 clamp(26px,3vw,34px)/1.1 "Plus Jakarta Sans";letter-spacing:-.02em;margin-top:4px}
 .res hr{border:0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);margin:18px 0 12px;width:100%}
 .res .pay{font-size:16px;line-height:1.5}
-.res .pay b{color:light-dark(#7FDCB4,#1F7A59)}
+.res .pay b{color:var(--res-pay)}
 .res small{font-size:12.5px;opacity:.65;margin-top:10px}
 .res .btn{align-self:flex-start;margin-top:18px}
 
@@ -255,9 +262,9 @@ footer.site p{margin-top:6px}
       <div class="ch"><div class="av">R</div><div><b>Rina</b><span><i class="dot"></i>AI Kamu sedang membalas</span></div></div>
       <div class="msgs">
         <div class="m in">Kak, facial acne harganya berapa? Sabtu bisa?<time>23.11</time></div>
-        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Halo Kak Rina 👋 Facial acne di Klinik Demo Rp350 rb ya. Sabtu ada slot 10.00 &amp; 13.00, Kakak mau yang mana?<time>23.11 ✓✓</time></div>
+        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Halo Kak Rina 👋 Facial acne di Klinik Demo Rp350 rb ya. Untuk Sabtu, Kakak maunya jam berapa?<time>23.11 ✓✓</time></div>
         <div class="m in">10.00 ya kak<time>23.12</time></div>
-        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Siap, sudah dicatat ✅ Admin kami konfirmasi slotnya besok pagi ya Kak.<time>23.12 ✓✓</time></div>
+        <div class="m out"><span class="ai">✦ AI Kamu</span><br>Siap, permintaan booking Sabtu jam 10.00 sudah saya catat ✅ Konfirmasinya dari tim kami lewat chat ini ya, Kak.<time>23.12 ✓✓</time></div>
       </div>
     </div>
     <div class="float f1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/></svg></span><span><b>Perlu admin</b>Pertanyaan medis dari Sari</span></div>
@@ -283,7 +290,7 @@ footer.site p{margin-top:6px}
     <div class="lane good">
       <header><h3>Dengan Meja Depan</h3><span class="tag ok">4 dari 4 dibalas</span></header>
       <div class="row"><time>19.42</time><p>Kisaran harga resmi klinik dikirim<span class="ok">Dibalas 19.42, langsung ditawari konsultasi</span></p></div>
-      <div class="row"><time>21.04</time><p>Pilihan slot Sabtu dikirim<span class="ok">Siap booking, admin konfirmasi 08.05</span></p></div>
+      <div class="row"><time>21.04</time><p>Permintaan booking Sabtu dicatat<span class="ok">Siap booking, tinggal dikonfirmasi admin</span></p></div>
       <div class="row"><time>22.30</time><p>Info paket + 1 pertanyaan singkat<span class="ok">Dibalas 22.30</span></p></div>
       <div class="row"><time>23.11</time><p>Alamat, peta, dan info parkir<span class="ok">Dibalas 23.11</span></p></div>
       <footer><span>Pagi ini di kotak masuk</span><span>1 siap booking · 3 dibalas</span></footer>
@@ -312,7 +319,7 @@ footer.site p{margin-top:6px}
     <div class="card yes"><h3>Tugas AI-mu</h3><ul>
       <li>Membalas setiap chat dalam hitungan detik, termasuk malam, Sabtu-Minggu, dan tanggal merah</li>
       <li>Menjawab harga, promo, jadwal, dan lokasi persis sesuai info yang kamu setujui</li>
-      <li>Menawarkan slot, mengumpulkan data booking, lalu mengirim ringkasannya ke admin</li>
+      <li>Menanyakan hari dan jam yang diinginkan, mencatat data booking, lalu mengirim ringkasannya ke admin untuk dikonfirmasi</li>
       <li>Tetap di topik klinik. Ditanya di luar itu, AI sopan mengarahkan balik</li>
     </ul></div>
     <div class="card no"><h3>Batas yang tidak pernah dilanggar</h3><ul>
@@ -389,7 +396,7 @@ footer.site p{margin-top:6px}
       <p class="muted">Dibalas tim Meja Depan. Gratis, tanpa komitmen.</p>
       <div class="ctas" style="margin-top:18px"><a class="btn pri" id="demoBtn" href="https://wa.me/6287730003182?text=Halo%2C%20saya%20mau%20lihat%20demo%20Meja%20Depan." target="_blank" rel="noopener">Chat kami di WhatsApp</a></div>
       <div class="qr">
-        <div class="try">💬 <span><b>Di demo:</b> AI menjawab harga dan menawarkan slot booking</span></div>
+        <div class="try">💬 <span><b>Di demo:</b> AI menjawab harga dan mencatat permintaan booking</span></div>
         <div class="try">🩺 <span><b>Di demo:</b> pertanyaan medis diserahkan ke admin</span></div>
         <div class="try">🔁 <span><b>Di demo:</b> admin ambil alih chat dalam satu klik</span></div>
       </div>
